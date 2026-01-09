@@ -1,7 +1,7 @@
 // src/api/auth.js
 import axios from 'axios'
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'https://elearning-bvsj.onrender.com'
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'https://elearning-1-fyf2.onrender.com'
 
 export const authAPI = {
   login: async (email, password) => {
