@@ -8,7 +8,7 @@ const Footer = () => {
         
         {/* Brand */}
         <div className="footer-brand">
-          <a href="/" className="footer-logo">Elearning</a>
+          <a href="/" className="footer-logo">CodeRise</a>
           <p className="footer-tagline">
             Empowering lifelong learning through technology.
           </p>

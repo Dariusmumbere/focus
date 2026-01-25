@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react'
 import { useParams } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import { courseAPI } from '../api/courses'
+import DOMPurify from 'dompurify'
 import './CourseDetail.css'
 
 const CourseDetail = () => {
@@ -17,8 +18,7 @@ const CourseDetail = () => {
       try {
         const courseData = await courseAPI.getCourse(id)
         setCourse(courseData)
-        
-        // Check if user is enrolled
+
         if (currentUser) {
           const enrolledCourses = await courseAPI.getMyCourses()
           const enrolled = enrolledCourses.some(c => c.id === parseInt(id))
@@ -52,12 +52,18 @@ const CourseDetail = () => {
     return <div className="course-not-found">Course not found</div>
   }
 
+  const cleanDescription = DOMPurify.sanitize(course.description || '')
+
   return (
     <div className="course-detail-container">
       <div className="course-hero">
         <h1>{course.title}</h1>
-        <p className="course-description">{course.description}</p>
-        
+
+        <div
+          className="course-description"
+          dangerouslySetInnerHTML={{ __html: cleanDescription }}
+        />
+
         {currentUser ? (
           isEnrolled ? (
             <button className="enrolled-button">Already Enrolled</button>
@@ -70,20 +76,27 @@ const CourseDetail = () => {
           <p>Please log in to enroll in this course</p>
         )}
       </div>
-      
+
       <div className="course-content">
         <h2>About This Course</h2>
-        <p>{course.description || 'No detailed description available.'}</p>
-        
+
+        <div
+          dangerouslySetInnerHTML={{
+            __html: cleanDescription || '<p>No detailed description available.</p>',
+          }}
+        />
+
         <div className="course-info">
           <div className="info-item">
             <h3>Instructor</h3>
             <p>Expert Instructor</p>
           </div>
+
           <div className="info-item">
             <h3>Created</h3>
             <p>{new Date(course.created_at).toLocaleDateString()}</p>
           </div>
+
           <div className="info-item">
             <h3>Status</h3>
             <p>{course.is_published ? 'Published' : 'Draft'}</p>

@@ -13,9 +13,9 @@ const Home = () => {
 
   // Stats data
   const stats = [
-    { number: '50K+', label: 'Active Learners' },
-    { number: '500+', label: 'Expert Instructors' },
-    { number: '10K+', label: 'Career Transitions' },
+    { number: '1K+', label: 'Active Learners' },
+    { number: '50+', label: 'Expert Instructors' },
+    { number: '1K+', label: 'Career Transitions' },
     { number: '98%', label: 'Satisfaction Rate' }
   ];
 
@@ -59,9 +59,7 @@ const Home = () => {
         </div>
         
         <div className="hero-content">
-          <div className="hero-badge">
-            <span>🚀 #1 Rated Learning Platform 2024</span>
-          </div>
+          
           <h1 className="hero-title">
             <span className="title-gradient">Learn Without</span>
             <span className="title-accent"> Limits</span>
@@ -108,9 +106,6 @@ const Home = () => {
             <div className="company-logos">
               <div className="company-logo">Google</div>
               <div className="company-logo">Microsoft</div>
-              <div className="company-logo">Apple</div>
-              <div className="company-logo">Amazon</div>
-              <div className="company-logo">Meta</div>
             </div>
           </div>
         </div>

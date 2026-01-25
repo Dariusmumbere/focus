@@ -273,7 +273,7 @@ const CoursePlayer = () => {
 
   const getVideoUrl = () => {
     if (!currentLesson || !currentLesson.video_filename || !videoToken) return null
-    return `${import.meta.env.VITE_API_BASE_URL || 'https://elearning-bvsj.onrender.com'}/stream/video/${currentLesson.video_filename}?token=${videoToken}`
+    return `${import.meta.env.VITE_API_BASE_URL || 'https://elearning-1-fyf2.onrender.com'}/stream/video/${currentLesson.video_filename}?token=${videoToken}`
   }
 
   const downloadLessonNotes = async () => {
